@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'profile_page.dart';
+import 'user_provider.dart';
 
 class ParentPage extends StatefulWidget {
   const ParentPage({super.key});
@@ -9,9 +11,10 @@ class ParentPage extends StatefulWidget {
 }
 
 class _ParentPageState extends State<ParentPage> {
-  String userName = "Deepak";
   @override
   Widget build(BuildContext context) {
+    final userProvider = Provider.of<UserProvider>(context);
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Parent Page'),
@@ -22,26 +25,19 @@ class _ParentPageState extends State<ParentPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-          Text(
-            'Parent Page',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-          ),
-
-          ElevatedButton(
-            child: const Text('Go to Profile'),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ProfilePage(userName: userName, onUserNameChanged: (newUserName) {
-                    setState(() {
-                      userName = newUserName;
-                    });
-                  }),
-                ),
-              );
-            },
-          ),
+            const Text(
+              'Parent Page',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            ElevatedButton(
+              child: const Text('Go to Profile'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ProfilePage()),
+                );
+              },
+            ),
           ],
         ),
       ),
