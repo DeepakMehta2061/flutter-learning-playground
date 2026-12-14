@@ -2,6 +2,8 @@
 
 A small Flutter learning app for exploring navigation, forms, and passing updated state between screens.
 
+I push what I learn each day to this repository as a record of my progress.
+
 ## What the app demonstrates
 
 - A `ParentPage` that opens a `ProfilePage`.
