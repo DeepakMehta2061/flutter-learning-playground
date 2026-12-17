@@ -1,14 +1,9 @@
 import 'package:flutter/material.dart';
+import 'user_provider.dart';
+import 'package:provider/provider.dart';
 
 class ProfilePage extends StatefulWidget {
-  const ProfilePage({
-    super.key,
-    required this.userName,
-    required this.onUserNameChanged,
-  });
-  final String userName;
-  final Function(String) onUserNameChanged;
-
+  const ProfilePage({super.key});
   @override
   State<ProfilePage> createState() => _ProfilePageState();
 }
@@ -17,11 +12,12 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   initState() {
     super.initState();
-    nameController.text = widget.userName;
+    nameController.text = Provider.of<UserProvider>(context, listen: false).userName;
   }
   final TextEditingController nameController = TextEditingController();
   @override
   Widget build(BuildContext context) {
+    final userProvider = context.watch<UserProvider>();
     return Scaffold(
       appBar: AppBar(
         title: const Text('Profile'),
@@ -37,7 +33,7 @@ class _ProfilePageState extends State<ProfilePage> {
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             Text(
-              'Welcome, ${widget.userName}!',
+              'Welcome, ${userProvider.userName}!',
               style: TextStyle(fontSize: 16),
             ),
             SizedBox(height: 16),
@@ -57,8 +53,7 @@ class _ProfilePageState extends State<ProfilePage> {
             ElevatedButton(
               child: const Text('Update Name'),
               onPressed: () {
-                String newUserName = nameController.text;
-                widget.onUserNameChanged(newUserName);
+                context.read<UserProvider>().updateUserName(nameController.text);
                 Navigator.pop(context);
               },
             ),
